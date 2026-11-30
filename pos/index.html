@@ -65,6 +65,11 @@ a.btn:focus-visible{outline:2px solid var(--fg);outline-offset:3px}
   if (/[?&]m=nao\b/.test(location.search)) {
     botao.href = "https://wa.me/554891451437?text=" + encodeURIComponent("Eu não participei do Congresso, gostaria de saber mais sobre a Pós-graduação.");
   }
+  // ?m=site (30/11/2026): botões de WhatsApp da página da Pós (posplenitude e emb-<nome>).
+  // O fluxo P1 reconhece "Estou olhando o site".
+  if (/[?&]m=site\b/.test(location.search)) {
+    botao.href = "https://wa.me/554891451437?text=" + encodeURIComponent("Estou olhando o site e tenho dúvidas, pode me ajudar?");
+  }
   var destino = botao.href;
   setTimeout(function(){ location.replace(destino); }, 400);
 })();
