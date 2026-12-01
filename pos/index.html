@@ -70,6 +70,12 @@ a.btn:focus-visible{outline:2px solid var(--fg);outline-offset:3px}
   if (/[?&]m=site\b/.test(location.search)) {
     botao.href = "https://wa.me/554891451437?text=" + encodeURIComponent("Estou olhando o site e tenho dúvidas, pode me ajudar?");
   }
+  // ?m=vd (01/12/2026): botões de WhatsApp das páginas de venda direta (posplenitude/lpp2-vd-org e lpp2-vd-ads).
+  // O fluxo P1V reconhece "página de matrícula" e distribui só entre Israel e Élida.
+  // Este texto NÃO pode ter "Terapia da Plenitude" nem "Estou olhando o site" (senão o P1 manda para o rodízio dos 11).
+  if (/[?&]m=vd\b/.test(location.search)) {
+    botao.href = "https://wa.me/554891451437?text=" + encodeURIComponent("Estou na página de matrícula da Pós e quero tirar uma dúvida.");
+  }
   var destino = botao.href;
   setTimeout(function(){ location.replace(destino); }, 400);
 })();
