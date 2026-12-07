@@ -468,7 +468,7 @@ main{overflow-x:clip}
 
 /* ===== 7. INGRESSO ===== */
 .ing-title{text-align:center;margin:0 auto clamp(28px,4vw,48px);padding-inline:16px}
-.ticket-wrap{display:grid;grid-template-columns:1fr 1fr;gap:clamp(32px,6vw,80px);align-items:center}
+.ticket-wrap{display:grid;grid-template-columns:1fr 1fr;gap:clamp(32px,6vw,80px);align-items:start}
 .ticket{position:relative;border-radius:22px;padding:clamp(28px,4vw,44px);overflow:hidden;
   background:linear-gradient(160deg,#1f1915 0%,#120e0c 100%);
   box-shadow:inset 0 0 0 1px rgba(217,176,140,.4),0 40px 80px -30px rgba(0,0,0,.8),0 0 120px -40px rgba(217,176,140,.35)}
@@ -496,6 +496,26 @@ main{overflow-x:clip}
 .t-retrans{position:relative;margin-top:14px;font-size:11.5px;line-height:1.5;color:var(--dim);text-align:center}
 .guarantee{display:flex;align-items:center;justify-content:center;gap:10px;margin-top:18px;font-size:13.5px;color:var(--muted)}
 .guarantee svg{width:18px;height:18px;stroke:var(--gold);fill:none;stroke-width:1.5}
+/* quadro do bônus (ao lado do ingresso, acima do FAQ; no mobile, embaixo do ingresso) */
+.ing-side{display:grid;gap:clamp(36px,5vw,56px)}
+.bonus{position:relative;border-radius:20px;padding:clamp(22px,3vw,30px);overflow:hidden;
+  background:linear-gradient(150deg,rgba(217,176,140,.16),rgba(217,176,140,.04) 60%),#15100d;
+  box-shadow:inset 0 0 0 1px rgba(217,176,140,.45),0 30px 70px -30px rgba(0,0,0,.8)}
+.bonus::after{content:"";position:absolute;left:-20%;bottom:-60%;width:70%;aspect-ratio:1;border-radius:50%;background:radial-gradient(circle,rgba(243,224,202,.12),transparent 65%);pointer-events:none}
+.b-tag{display:inline-flex;align-items:center;gap:9px;padding:7px 14px 7px 10px;border-radius:999px;background:var(--sand);color:#1a1210;font-size:12px;font-weight:500;letter-spacing:.06em;text-transform:uppercase}
+.b-tag svg{width:18px;height:18px;fill:none;stroke:#1a1210;stroke-width:1.5;stroke-linejoin:round}
+.bonus h3{margin-top:16px;font-size:clamp(22px,2.4vw,28px);font-weight:400;line-height:1.2;text-wrap:balance}
+.b-txt{margin-top:10px;font-size:14.5px;line-height:1.55;color:var(--muted)}
+.b-aulas{position:relative;z-index:1;display:grid;grid-template-columns:1fr 1fr;gap:12px;margin-top:20px}
+.b-aula{border-radius:14px;overflow:hidden;background:#0f0b09;box-shadow:inset 0 0 0 1px var(--line-2)}
+.b-aula img{display:block;width:100%!important;height:clamp(170px,17vw,215px)!important;max-height:none;object-fit:cover;object-position:50% 20%}
+.b-aula div{display:grid;gap:2px;padding:12px 14px 14px}
+.b-aula .b-n{font-size:11px;letter-spacing:.14em;text-transform:uppercase;color:var(--gold)}
+.b-aula b{font-weight:500;font-size:15.5px}
+.b-aula div span:last-child{font-size:12.5px;line-height:1.4;color:var(--muted)}
+.b-foot{position:relative;z-index:1;margin-top:14px;font-size:13px;color:var(--gold-hi);text-align:center}
+.incl li.incl-bonus b{font-weight:500;color:var(--gold-hi)}
+@media (max-width:420px){.b-aula div{padding:10px 11px 12px}.b-aula b{font-size:14px}}
 .faq h3{font-size:clamp(22px,2.6vw,30px);margin-bottom:18px}
 .faq details{border-top:1px solid var(--line)}
 .faq details:last-child{border-bottom:1px solid var(--line)}
@@ -1013,11 +1033,23 @@ main{overflow-x:clip}
         <li><svg viewBox="0 0 24 24"><path d="M5 12.5l4.5 4.5L19 7.5"/></svg>Acesso às cinco mesas ao vivo, da abertura ao encerramento</li>
         <li><svg viewBox="0 0 24 24"><path d="M5 12.5l4.5 4.5L19 7.5"/></svg>Gravação disponível por 12 meses</li>
         <li><svg viewBox="0 0 24 24"><path d="M5 12.5l4.5 4.5L19 7.5"/></svg>Condição exclusiva para a Turma 02 da pós</li>
+        <li class="incl-bonus"><svg viewBox="0 0 24 24"><path d="M5 12.5l4.5 4.5L19 7.5"/></svg><span><b>Presente:</b> 2 aulas do Congresso Plenitude 2025</span></li>
       </ul>
       <a class="btn" data-checkout href="#ingresso">Garantir meu ingresso <svg viewBox="0 0 16 16" fill="none" stroke="currentColor" stroke-width="1.6"><path d="M3 8h10M9 4l4 4-4 4"/></svg></a>
       <p class="guarantee"><svg viewBox="0 0 24 24"><path d="M12 3l7 3v5c0 4.5-3 8.3-7 10-4-1.7-7-5.5-7-10V6z"/><path d="M9 12l2 2 4-4"/></svg>Garantia incondicional de 7 dias.</p>
       <p class="t-retrans">Este encontro é a retransmissão do Congresso Plenitude 2026 realizado em 28/11/2026. As cinco mesas são exibidas na íntegra no sábado, 12/12, das 9h às 12h e das 13h30 às 17h (horário de Brasília).</p>
     </div>
+    <div class="ing-side">
+    <aside class="bonus rv" aria-labelledby="bonus-tit">
+      <p class="b-tag"><svg viewBox="0 0 24 24"><rect x="3.5" y="8.5" width="17" height="12" rx="1.5"/><path d="M2.5 8.5h19v-3h-19zM12 5.5v15M12 5.5C10 2 6.5 2.5 7 4.6 7.4 6 10 5.5 12 5.5zM12 5.5c2-3.5 5.5-3 5-.9-.4 1.4-3 .9-5 .9"/></svg>Super presente para quem garantir o ingresso</p>
+      <h3 id="bonus-tit">Leve também <span class="gold">2 aulas do Congresso 2025.</span></h3>
+      <p class="b-txt">Duas aulas completas da primeira edição, gravadas na íntegra. Você recebe o acesso no grupo de inscritos logo depois da compra e assiste antes mesmo do dia 12/12.</p>
+      <div class="b-aulas">
+        <div class="b-aula"><img src="../img/kauane-leite.webp" alt="Kauane Leite" loading="lazy" width="600" height="800"><div><span class="b-n">Aula 1</span><b>Kauane Leite</b><span>Saúde mental e fé cristã</span></div></div>
+        <div class="b-aula"><img src="../img/yago-martins.webp" alt="Yago Martins" loading="lazy" width="900" height="900"><div><span class="b-n">Aula 2</span><b>Yago Martins</b><span>Teologia, cosmovisão e integracionismo</span></div></div>
+      </div>
+      <p class="b-foot">Incluído no ingresso, sem custo a mais.</p>
+    </aside>
     <div class="faq">
       <h3 class="rv">Dúvidas <span class="gold">frequentes.</span></h3>
       <details class="rv"><summary>Preciso ser formado em Psicologia para participar?</summary><p>Não. O Congresso é para todos que cuidam de pessoas: terapeutas, conselheiros, pastores, líderes e estudantes.</p></details>
@@ -1026,6 +1058,7 @@ main{overflow-x:clip}
       <details class="rv"><summary>É ciência ou fé?</summary><p>As duas, cada uma no seu lugar. A base clínica é a Terapia do Esquema, a ACT, a Terapia Focada na Compaixão e a Logoterapia, guiadas por uma visão cristã de quem o ser humano é, sem espiritualizar o sofrimento.</p></details>
       <details class="rv"><summary>Posso assistir depois?</summary><p>Sim. A gravação fica disponível por 12 meses.</p></details>
       <details class="rv"><summary>Como recebo o acesso?</summary><p>Logo após a compra, você recebe um e-mail com o link do grupo de WhatsApp do Congresso, onde enviamos todas as informações.</p></details>
+    </div>
     </div>
   </div>
 </section>
